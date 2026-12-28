@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evidence/2026-12-27-serialization
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify upstream pin
+        run: bash scripts/verify-upstream-pin.sh
+      - name: Rerun harness and diff logs
+        run: |
+          python3 harness/model.py /tmp/harness.json > /tmp/harness.log
+          diff logs/harness.json /tmp/harness.json
+          diff logs/harness.log /tmp/harness.log
+      - name: Verify manifest
+        run: sha256sum -c MANIFEST.sha256
+      - name: Clean-clone rerun
+        run: |
+          rm -rf /tmp/clean-clone
+          cp -r "$GITHUB_WORKSPACE" /tmp/clean-clone
+          cd /tmp/clean-clone/evidence/2026-12-27-serialization
+          bash scripts/verify-upstream-pin.sh
+          python3 harness/model.py /tmp/clone-harness.json > /tmp/clone-harness.log
+          diff logs/harness.json /tmp/clone-harness.json
+          diff logs/harness.log /tmp/clone-harness.log
+          sha256sum -c MANIFEST.sha256
