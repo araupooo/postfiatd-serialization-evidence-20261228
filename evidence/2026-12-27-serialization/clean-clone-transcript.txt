@@ -1,0 +1,32 @@
+$ cp -r pack-serialization clean-clone-check
+$ cd clean-clone-check/evidence/2026-12-27-serialization
+$ bash scripts/verify-upstream-pin.sh
+pinned_commit 0085a1ff885d6a446369cf73a4430f75af22be55
+PASS recorded_pin include/xrpl/protocol/STObject.h e48ee5b624d38d7eb6dde7bbdf829a016cc014a4d80409b74f322f14dadb190f
+PASS recorded_pin include/xrpl/protocol/SField.h 443e774c2d85dbd0da87f08e31c212ca00874d0e4826179d192ed562069c8271
+PASS recorded_pin include/xrpl/protocol/Serializer.h e06fcfbdfd1ec032bf4bd710494c6a8086c8140d510188b6396a90153d29fd9e
+PASS recorded_pin include/xrpl/protocol/STTx.h 1aeb29d41d3c8157e1a07c91fbceece5b0592da0db9925e4d8059e754ae1bfff
+PASS recorded_pin include/xrpl/protocol/HashPrefix.h d4871691961216f1801ebf4fce0047b68fdd08796e58151aeffb3d1cdfdae4b3
+PASS recorded_pin include/xrpl/protocol/detail/sfields.macro eaf93c4dcc56d86e58be51d1acab71c90e3f64fc4bc79806882a5458d62c20e3
+PASS recorded_pin src/libxrpl/protocol/STObject.cpp 13e609b93680f74ca70ec2516248589a44a1fa91654139c46ae9b31361c07ed6
+PASS recorded_pin src/libxrpl/protocol/Serializer.cpp 5e8a56c5153ea929df7bc1eaae591a14e16724b6fe2dfe2382ab47ecabb4e7b1
+PASS recorded_pin src/libxrpl/protocol/STTx.cpp fe99214954f5157a76b8b8b38bee2c61c63a011da5fcc44a12493288ed1458c1
+RESULT pin verification passed
+pin_exit=0
+$ python3 harness/model.py /tmp/clone-harness.json > /tmp/clone-harness.log
+harness_exit=0
+$ diff logs/harness.json /tmp/clone-harness.json && echo json_byte_identical
+json_byte_identical
+$ diff logs/harness.log /tmp/clone-harness.log && echo log_byte_identical
+log_byte_identical
+$ tail -5 /tmp/clone-harness.log
+full_serialization_sha256 282d9d79f85d4916fd0783f06d154b4e90fa4c8893fe2089726688c49a5d1314
+signing_serialization_sha256 6f599a03ed48c3acb5013d06bddb174b8b6470349cd6b0f1cbf5a713007a84ba
+signing_hash_sha512_half f9f6faa0928d1bd7bc1693215bfd360635ea55209f597e24b16cd06f8f9f6445
+tx_id_sha512_half 4abc310e0f21463c2b0baff7ad3375e96dbb564cfbbe83dfde763765a638f332
+RESULT 55/55 checks passed
+$ sha256sum logs/harness.json /tmp/clone-harness.json logs/harness.log /tmp/clone-harness.log
+3ee8e804d921f7d6b7ab33d03c767d3f6632d0509f5db22f3a2c858af101c24c  logs/harness.json
+3ee8e804d921f7d6b7ab33d03c767d3f6632d0509f5db22f3a2c858af101c24c  /tmp/clone-harness.json
+bb96a9bbf5b078250ed2663088a49d22e1bdb02d9b0fc9c7253dcba757973ce2  logs/harness.log
+bb96a9bbf5b078250ed2663088a49d22e1bdb02d9b0fc9c7253dcba757973ce2  /tmp/clone-harness.log
