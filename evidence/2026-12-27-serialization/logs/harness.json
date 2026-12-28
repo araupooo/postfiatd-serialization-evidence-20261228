@@ -1,0 +1,233 @@
+{
+  "checks": [
+    {
+      "name": "field_code_transaction_type",
+      "passed": true
+    },
+    {
+      "name": "field_code_flags",
+      "passed": true
+    },
+    {
+      "name": "field_code_sequence",
+      "passed": true
+    },
+    {
+      "name": "field_code_fee",
+      "passed": true
+    },
+    {
+      "name": "field_code_signing_pubkey",
+      "passed": true
+    },
+    {
+      "name": "field_code_txn_signature",
+      "passed": true
+    },
+    {
+      "name": "field_code_account",
+      "passed": true
+    },
+    {
+      "name": "field_code_signers",
+      "passed": true
+    },
+    {
+      "name": "field_id_common_common",
+      "passed": true
+    },
+    {
+      "name": "field_id_common_uncommon_name",
+      "passed": true
+    },
+    {
+      "name": "field_id_uncommon_type_common_name",
+      "passed": true
+    },
+    {
+      "name": "field_id_uncommon_uncommon",
+      "passed": true
+    },
+    {
+      "name": "field_id_boundary_15_15",
+      "passed": true
+    },
+    {
+      "name": "field_id_boundary_15_16",
+      "passed": true
+    },
+    {
+      "name": "field_id_boundary_16_15",
+      "passed": true
+    },
+    {
+      "name": "field_id_boundary_16_16",
+      "passed": true
+    },
+    {
+      "name": "field_id_rejects_0_1",
+      "passed": true
+    },
+    {
+      "name": "field_id_rejects_1_256",
+      "passed": true
+    },
+    {
+      "name": "vl_len_0",
+      "passed": true
+    },
+    {
+      "name": "vl_len_192_one_byte",
+      "passed": true
+    },
+    {
+      "name": "vl_len_193_two_bytes",
+      "passed": true
+    },
+    {
+      "name": "vl_len_12480_two_bytes",
+      "passed": true
+    },
+    {
+      "name": "vl_len_12481_three_bytes",
+      "passed": true
+    },
+    {
+      "name": "vl_len_max_three_bytes",
+      "passed": true
+    },
+    {
+      "name": "vl_len_roundtrip_0",
+      "passed": true
+    },
+    {
+      "name": "vl_len_roundtrip_192",
+      "passed": true
+    },
+    {
+      "name": "vl_len_roundtrip_193",
+      "passed": true
+    },
+    {
+      "name": "vl_len_roundtrip_12480",
+      "passed": true
+    },
+    {
+      "name": "vl_len_roundtrip_12481",
+      "passed": true
+    },
+    {
+      "name": "vl_len_roundtrip_918744",
+      "passed": true
+    },
+    {
+      "name": "vl_len_above_max_rejected",
+      "passed": true
+    },
+    {
+      "name": "vl_len_negative_rejected",
+      "passed": true
+    },
+    {
+      "name": "insertion_order_irrelevant",
+      "passed": true
+    },
+    {
+      "name": "sorted_by_field_code",
+      "passed": true
+    },
+    {
+      "name": "full_serialization_prefix",
+      "passed": true
+    },
+    {
+      "name": "array_terminator_present",
+      "passed": true
+    },
+    {
+      "name": "object_terminator_present",
+      "passed": true
+    },
+    {
+      "name": "signing_field_included_when_omitting",
+      "passed": true
+    },
+    {
+      "name": "txn_signature_omitted_when_omitting",
+      "passed": true
+    },
+    {
+      "name": "txn_signature_included_in_full",
+      "passed": true
+    },
+    {
+      "name": "signers_omitted_when_omitting",
+      "passed": true
+    },
+    {
+      "name": "discardable_never_included",
+      "passed": true
+    },
+    {
+      "name": "discardable_absent_from_bytes",
+      "passed": true
+    },
+    {
+      "name": "signing_prefix_stx",
+      "passed": true
+    },
+    {
+      "name": "txid_prefix_txn",
+      "passed": true
+    },
+    {
+      "name": "signing_omits_signature_bytes",
+      "passed": true
+    },
+    {
+      "name": "signing_keeps_pubkey",
+      "passed": true
+    },
+    {
+      "name": "signing_shorter_than_full",
+      "passed": true
+    },
+    {
+      "name": "signing_bytes_stable_under_signature_change",
+      "passed": true
+    },
+    {
+      "name": "full_bytes_change_with_signature",
+      "passed": true
+    },
+    {
+      "name": "signing_bytes_change_with_sequence",
+      "passed": true
+    },
+    {
+      "name": "hash_prefix_tx_sign_value",
+      "passed": true
+    },
+    {
+      "name": "hash_prefix_tx_id_value",
+      "passed": true
+    },
+    {
+      "name": "sha512_half_is_32_bytes",
+      "passed": true
+    },
+    {
+      "name": "signing_hash_differs_from_txid",
+      "passed": true
+    }
+  ],
+  "checks_passed": 55,
+  "checks_total": 55,
+  "full_serialization_hex": "1200002280000000240000002a68400000000000000c7321ed00000000000000000000000000000000000000000000000000000000000000007440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008114000102030405060708090a0b0c0d0e0f10111213f37100f1",
+  "full_serialization_sha256": "282d9d79f85d4916fd0783f06d154b4e90fa4c8893fe2089726688c49a5d1314",
+  "model": "synthetic stdlib model; does not execute postfiatd",
+  "signing_hash_sha512_half_hex": "f9f6faa0928d1bd7bc1693215bfd360635ea55209f597e24b16cd06f8f9f6445",
+  "signing_serialization_hex": "535458001200002280000000240000002a68400000000000000c7321ed00000000000000000000000000000000000000000000000000000000000000008114000102030405060708090a0b0c0d0e0f10111213",
+  "signing_serialization_sha256": "6f599a03ed48c3acb5013d06bddb174b8b6470349cd6b0f1cbf5a713007a84ba",
+  "tx_id_sha512_half_hex": "4abc310e0f21463c2b0baff7ad3375e96dbb564cfbbe83dfde763765a638f332"
+}
